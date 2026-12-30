@@ -1,0 +1,13 @@
+const router=require('express').Router();
+const c=require('../controllers/resourceController');
+const defs=require('../utils/resources');
+const {protect,allow}=require('../middleware/auth');
+router.use(protect);
+router.get('/dashboard/summary',c.dashboard);
+router.get('/notifications',c.notifications);
+router.patch('/notifications/:id/read',c.markNotification);
+router.get('/:resource', (req,res,next)=>defs[req.params.resource]?next():res.status(404).json({message:'Unknown resource'}),c.list);
+router.post('/:resource', (req,res,next)=>{const d=defs[req.params.resource]; if(!d)return res.status(404).json({message:'Unknown resource'}); return allow(...d.roles)(req,res,next);},c.create);
+router.patch('/:resource/:id', (req,res,next)=>{const d=defs[req.params.resource]; if(!d)return res.status(404).json({message:'Unknown resource'}); return allow(...d.roles)(req,res,next);},c.update);
+router.delete('/:resource/:id',allow('Super Admin','Operations Manager'),c.remove);
+module.exports=router;
