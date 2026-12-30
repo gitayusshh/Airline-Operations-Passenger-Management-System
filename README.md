@@ -218,37 +218,6 @@ To create the first Super Admin:
 
 After that, log in using the registered credentials.
 
-## Testing
-
-Recommended testing scenarios:
-
-- User registration and login.
-- Role-based dashboard access.
-- Flight creation and status updates.
-- Passenger and booking management.
-- Baggage creation and tracking.
-- Check-in and boarding operations.
-- Payment and refund management.
-- Unauthorized access and permission validation.
-
-## Important Note
-
-This project is developed for educational, demonstration, and technical assessment purposes.
-
-Payments, refunds, identity checks, notifications, and airline integrations are simulated. Use fictional passenger and passport information while testing.
-
-This application is not a certified airline reservation or production payment platform.
-
-## Future Improvements
-
-- Integration with real airline APIs.
-- Real-time flight status updates.
-- Live baggage tracking.
-- Payment gateway integration.
-- Advanced analytics and reporting.
-- Email and SMS notification integration.
-- Enhanced operational monitoring.
-
 ## Developer
 
 **Ayush Agnihotri**
